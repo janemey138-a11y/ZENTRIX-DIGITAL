@@ -36,76 +36,68 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
 const canvas=document.getElementById('robot3d');
 if(canvas){
  const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.15,7.8);camera.lookAt(0,1.25,0);
+ const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,1.45,8.6);camera.lookAt(0,1.55,0);
  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
- scene.add(new THREE.HemisphereLight(0xdff7ff,0x18304c,2.1));
- const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(3,5,5);scene.add(key);
- const rim=new THREE.PointLight(0x22d9ff,32,8);rim.position.set(-3,2,3);scene.add(rim);
- const white=new THREE.MeshStandardMaterial({color:0xeaf4ff,metalness:.22,roughness:.28});
- const dark=new THREE.MeshStandardMaterial({color:0x142b48,metalness:.55,roughness:.22});
- const cyan=new THREE.MeshStandardMaterial({color:0x39dcff,emissive:0x08aee8,emissiveIntensity:2.5,metalness:.15,roughness:.18});
- const black=new THREE.MeshStandardMaterial({color:0x020b1b,metalness:.35,roughness:.18});
- const root=new THREE.Group();scene.add(root);root.position.y=-.12;
- function ball(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,32),mat);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
- function cyl(parent,mat,a,b,r1,r2){const d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),24),mat);m.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
- // Floating, rounded mascot body
- const body=ball(root,white,[0,.62,0],[.48,.53,.34]);
- ball(root,white,[0,.97,.03],[.42,.2,.32]);
- ball(root,dark,[0,.22,0],[.13,.13,.14]);
- // Oversized friendly head and glossy face screen
- const headPivot=new THREE.Group();headPivot.position.set(0,1.42,0);root.add(headPivot);
- ball(headPivot,white,[0,.43,0],[.91,.78,.58]);
- ball(headPivot,dark,[-.86,.45,-.01],[.17,.29,.23]);ball(headPivot,dark,[.86,.45,-.01],[.17,.29,.23]);
- ball(headPivot,black,[0,.43,.505],[.69,.49,.115]);
- // vertical glowing eyes and curved smile
- const eyeL=ball(headPivot,cyan,[-.25,.49,.62],[.055,.17,.035]);
- const eyeR=ball(headPivot,cyan,[.25,.49,.62],[.055,.17,.035]);
- const pupilL=ball(headPivot,black,[-.25,.49,.65],[.012,.025,.01]);
- const pupilR=ball(headPivot,black,[.25,.49,.65],[.012,.025,.01]);
- const smileCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.105,.22,.625),new THREE.Vector3(-.05,.16,.65),new THREE.Vector3(0,.15,.655),new THREE.Vector3(.05,.16,.65),new THREE.Vector3(.105,.22,.625)]);
- headPivot.add(new THREE.Mesh(new THREE.TubeGeometry(smileCurve,24,.022,10,false),cyan));
- // Single antenna and subtle blue tip
- cyl(headPivot,dark,[0,1.16,0],[0,1.43,0],.035,.03);ball(headPivot,cyan,[0,1.48,0],[.09,.09,.09]);
- // Shoulder and elbow joints; palms face outward toward visitors
- function makeArm(side,raised){
-  const shoulder=new THREE.Group();shoulder.position.set(side*.73,.88,.04);root.add(shoulder);
-  ball(shoulder,dark,[0,0,0],[.13,.14,.13]);
-  const elbow=new THREE.Group();elbow.position.set(side*.19,raised?.39:-.34,.13);shoulder.add(elbow);
-  cyl(shoulder,white,[0,0,0],[side*.19,raised?.39:-.34,.13],.105,.09);
-  ball(elbow,dark,[0,0,0],[.095,.1,.1]);
-  const hand=new THREE.Group();hand.position.set(side*.12,raised?.34:-.34,.03);elbow.add(hand);
-  cyl(elbow,white,[0,0,0],[side*.12,raised?.34:-.34,.03],.085,.075);
-  ball(hand,white,[0,0,0],[.13,.15,.085]);
-  // four short fingers and thumb, spread in a clear hello gesture
-  for(let i=0;i<4;i++){const x=(i-1.5)*.065;const len=.17+(i===1||i===2?.045:0);cyl(hand,white,[x,.07,.01],[x*1.18,len,.025],.025,.02);ball(hand,white,[x*1.18,len,.025],[.025,.03,.025]);}
-  cyl(hand,white,[-.11,-.015,.015],[-.19,.09,.035],.03,.024);
-  return {shoulder,elbow,hand};
+ scene.add(new THREE.HemisphereLight(0xeaf8ff,0x24364d,2.2));
+ const key=new THREE.DirectionalLight(0xffffff,3.4);key.position.set(3,6,6);scene.add(key);
+ const fill=new THREE.DirectionalLight(0x8bdfff,1.8);fill.position.set(-4,2,4);scene.add(fill);
+ const white=new THREE.MeshPhysicalMaterial({color:0xeaf4ff,metalness:.12,roughness:.24,clearcoat:.8});
+ const navy=new THREE.MeshStandardMaterial({color:0x14263f,metalness:.48,roughness:.22});
+ const screenMat=new THREE.MeshPhysicalMaterial({color:0x020a1b,metalness:.35,roughness:.13,clearcoat:1});
+ const glow=new THREE.MeshStandardMaterial({color:0xe9ffff,emissive:0x55cfff,emissiveIntensity:2.1,roughness:.18});
+ const root=new THREE.Group();scene.add(root);root.position.y=-.5;
+ function ell(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,48,36),mat);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
+ function link(parent,mat,a,b,r1,r2){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),d=vb.clone().sub(va);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),28),mat);m.position.copy(va.add(vb).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
+ // Compact rounded torso and two short legs, matching the supplied mascot.
+ ell(root,white,[0,.82,0],[.58,.62,.42]);
+ ell(root,white,[0,.98,.015],[.54,.33,.4]);
+ const legL=new THREE.Group();legL.position.set(-.27,.32,0);root.add(legL);
+ const legR=new THREE.Group();legR.position.set(.27,.32,0);root.add(legR);
+ for(const [g,x] of [[legL,-1],[legR,1]]){ell(g,navy,[0,0,0],[.17,.12,.18]);ell(g,white,[0,-.23,.02],[.19,.34,.22]);ell(g,white,[x*.015,-.54,.12],[.27,.16,.34]);}
+ // Oversized rounded head with dark glass face, side pads and antenna.
+ const head=new THREE.Group();head.position.set(0,1.58,0);root.add(head);
+ ell(head,white,[0,.46,0],[.94,.8,.59]);
+ ell(head,navy,[-.91,.45,0],[.16,.28,.23]);ell(head,navy,[.91,.45,0],[.16,.28,.23]);
+ const face=ell(head,screenMat,[0,.46,.515],[.72,.52,.115]);
+ // slim glossy edge around the face
+ const rim=new THREE.Mesh(new THREE.BoxGeometry(1.43,1.03,.07),new THREE.MeshPhysicalMaterial({color:0x6f8ba6,metalness:.6,roughness:.2}));rim.position.set(0,.46,.50);rim.scale.set(1,1,1);head.add(rim);face.position.z=.56;
+ const eyeL=ell(head,glow,[-.27,.52,.67],[.065,.18,.035]);
+ const eyeR=ell(head,glow,[.27,.52,.67],[.065,.18,.035]);
+ const smilePts=[[-.12,.23,.67],[-.07,.18,.69],[0,.16,.70],[.07,.18,.69],[.12,.23,.67]].map(p=>new THREE.Vector3(...p));
+ head.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePts),28,.022,10,false),glow));
+ link(head,navy,[0,1.19,0],[0,1.48,0],.035,.035);ell(head,navy,[0,1.54,0],[.09,.09,.09]);
+ // Arms use articulated shoulder, elbow, wrist and a forward-facing open palm.
+ function arm(side,raised){
+  const shoulder=new THREE.Group();shoulder.position.set(side*.77,.96,.02);root.add(shoulder);
+  ell(shoulder,navy,[0,0,0],[.12,.13,.13]);
+  const upper=raised?[side*.23,.28,.10]:[side*.08,-.38,.10];
+  link(shoulder,white,[0,0,0],upper,.115,.105);
+  const elbow=new THREE.Group();elbow.position.set(...upper);shoulder.add(elbow);ell(elbow,white,[0,0,0],[.12,.13,.12]);
+  const fore=raised?[side*.16,.32,.12]:[side*.02,-.32,.08];
+  link(elbow,white,[0,0,0],fore,.105,.09);
+  const wrist=new THREE.Group();wrist.position.set(...fore);elbow.add(wrist);
+  ell(wrist,white,[0,0,0],[.12,.12,.1]);
+  const palm=new THREE.Group();palm.position.set(0,.11,.055);wrist.add(palm);
+  ell(palm,white,[0,.02,0],[.15,.18,.09]);
+  // Three clearly separated rounded fingers, with thumb angled outward like the reference.
+  for(let i=0;i<3;i++){const x=(i-1)*.095;link(palm,navy,[x,.13,.015],[x*1.08,.29+(i===1?.04:0),.025],.027,.024);ell(palm,navy,[x*1.08,.29+(i===1?.04:0),.025],[.027,.035,.027]);}
+  link(palm,navy,[.12,.015,.02],[.22,.13,.04],.03,.025);
+  return {shoulder,elbow,wrist,palm};
  }
- const left=makeArm(-1,false),right=makeArm(1,true);
- // welcoming platform shadow
- const floor=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshBasicMaterial({color:0x1bbce0,transparent:true,opacity:.09}));floor.rotation.x=-Math.PI/2;floor.position.y=-.01;root.add(floor);
+ const left=arm(-1,false),right=arm(1,true);
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.25,56),new THREE.MeshBasicMaterial({color:0x27c9f2,transparent:true,opacity:.1}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.12;root.add(shadow);
  let t=0,blink=0,lookX=0,lookY=0;
- function resize(){const r=canvas.getBoundingClientRect();const w=Math.max(1,r.width),hh=Math.max(1,r.height);renderer.setSize(w,hh,false);camera.aspect=w/hh;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
- function speak(){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const lang=document.getElementById('lang')?.value||'en';const words=lang==='ps'?'سلامونه! زموږ وېب‌سایټ ته ښه راغلاست. څنګه درسره مرسته وکړم؟':lang==='fa'?'سلام! به وب‌سایت ما خوش آمدید. چطور می‌توانم کمک کنم؟':'Hello! Welcome. How can I help you today?';const u=new SpeechSynthesisUtterance(words);u.lang=lang==='ps'?'ps-AF':lang==='fa'?'fa-IR':'en-US';u.rate=.92;u.pitch=1.12;window.speechSynthesis.speak(u)}
- let hasGreeted=false;function greet(){if(!hasGreeted){hasGreeted=true;speak()}}
- canvas.addEventListener('pointerdown',greet,{once:true});window.addEventListener('load',()=>setTimeout(greet,900),{once:true});
+ function resize(){const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+ let greeted=false;function greet(){if(greeted)return;greeted=true;if(!('speechSynthesis'in window))return;const l=document.getElementById('lang')?.value||'en';const msg=l==='ps'?'سلامونه! زموږ وېب‌سایټ ته ښه راغلاست.':l==='fa'?'سلام! به وب‌سایت ما خوش آمدید.':'Hello! Welcome to ZENTRIX DIGITAL.';const u=new SpeechSynthesisUtterance(msg);u.lang=l==='ps'?'ps-AF':l==='fa'?'fa-IR':'en-US';u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)}
+ canvas.addEventListener('pointerdown',greet,{once:true});window.addEventListener('load',()=>setTimeout(greet,1000),{once:true});
  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();lookX=(e.clientX-r.left)/r.width-.5;lookY=(e.clientY-r.top)/r.height-.5});
  const clock=new THREE.Clock();
  function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);t+=dt;
-  root.position.y=-.18+Math.sin(t*2.1)*.045;root.rotation.y=Math.sin(t*.65)*.12;
-  headPivot.rotation.y=THREE.MathUtils.lerp(headPivot.rotation.y,lookX*.28,.06);headPivot.rotation.x=THREE.MathUtils.lerp(headPivot.rotation.x,-lookY*.16,.06);
-  const wave=Math.sin(t*3.1);
-  // Keep both arms forward and open; raise the right hand for a clear welcome wave.
-  // Friendly open pose: left arm reaches toward the visitor; right hand stays raised and waves.
-  right.shoulder.rotation.set(-.08,0,-.10+Math.sin(t*2.2)*.04);
-  right.elbow.rotation.set(0,0,.12+Math.sin(t*3.8)*.10);
-  right.hand.rotation.set(-.08,0,Math.sin(t*5.5)*.38);
-  left.shoulder.rotation.set(.04,0,.08+Math.sin(t*1.6)*.035);
-  left.elbow.rotation.set(0,0,-.04+Math.sin(t*2.1)*.05);
-  left.hand.rotation.set(-.06,0,-.05+Math.sin(t*2.7)*.08);
-  pupilL.position.x=-.25+lookX*.045;pupilR.position.x=.25+lookX*.045;
-  pupilL.position.y=.49-lookY*.035;pupilR.position.y=.49-lookY*.035;
-  blink+=dt;if(blink>3.1){eyeL.scale.y=eyeR.scale.y=.015;if(blink>3.27){eyeL.scale.y=eyeR.scale.y=.105;blink=0}}
+  root.position.y=-.5+Math.sin(t*2)*.035;root.rotation.y=Math.sin(t*.55)*.08;
+  head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,lookX*.22,.05);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,-lookY*.12,.05);
+  right.shoulder.rotation.z=-.16+Math.sin(t*2.7)*.08;right.elbow.rotation.z=.12+Math.sin(t*4.2)*.09;right.wrist.rotation.z=Math.sin(t*5.2)*.25;
+  left.shoulder.rotation.z=.06+Math.sin(t*1.7)*.025;left.elbow.rotation.z=-.025+Math.sin(t*2)*.025;
+  blink+=dt;if(blink>3.4){eyeL.scale.y=eyeR.scale.y=.015;if(blink>3.56){eyeL.scale.y=eyeR.scale.y=.18;blink=0}}
   renderer.render(scene,camera);
  }animate();
 }
