@@ -26,7 +26,7 @@
 .z-chat-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#dff8ff;color:#09233a;font-size:24px}
 .z-chat-head strong{display:block;color:#fff}.z-chat-head small{color:#8ff2c6}
 .z-chat-close{margin-left:auto;border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer}
-.z-chat-body{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.z-chat-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px;display:flex;flex-direction:column;align-items:stretch;gap:10px;overscroll-behavior:contain}.z-msg{flex:0 0 auto;min-width:0;max-width:94%;width:fit-content;line-height:1.55;overflow-wrap:anywhere;word-break:normal}.z-msg.user{align-self:flex-end}.z-msg.bot{align-self:flex-start}#z-chat[dir=rtl] .z-chat-body{text-align:right}#z-chat[dir=rtl] .z-chat-form{direction:rtl}#z-chat[dir=rtl] .z-chat-quick{direction:rtl}
 .z-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;white-space:pre-wrap}
 .z-msg.bot{align-self:flex-start;background:#142b40;color:#f3f8ff;border:1px solid #25445d}
 .z-msg.user{align-self:flex-end;background:#145778;color:#fff}
@@ -140,12 +140,13 @@ if(canvas){
  let lang=document.getElementById('lang')?.value||'en',welcomed=false;
  const get=()=>copy[lang]||copy.en;
  function add(text,who='bot'){const d=document.createElement('div');d.className='z-msg '+who;d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight}
- function answer(q){const s=q.toLowerCase();if(/service|خدمت|خدمات|خدمات ما|سرویس/.test(s))return get().services;if(/price|cost|قیمت|بیه|مصرف|هزینه/.test(s))return get().price;if(/start|project|پروژه|پیل|شروع|آغاز/.test(s))return get().start;if(/contact|email|تماس|اړیک|ایمیل|ایمل/.test(s))return get().contact;return get().fallback}
- function refresh(){const c=get();document.getElementById('z-chat-title').textContent=c.title;document.getElementById('z-chat-status').textContent=c.status;input.placeholder=c.placeholder;document.getElementById('z-chat-send').textContent=c.send;quick.replaceChildren();c.choices.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{add(label,'user');add([c.services,c.price,c.start,c.contact][i]);};quick.appendChild(b)});if(!welcomed){add(c.welcome);welcomed=true}}
- function open(){panel.classList.add('open');refresh();input.focus()}
+ function detectLanguage(q){if(/[پټځڅښږډړڼګښ]/.test(q))return 'ps';if(/[\u0600-\u06FF]/.test(q))return lang==='ps'?'ps':'fa';return 'en'}
+ function answer(q){const detected=detectLanguage(q);if(detected!==lang){lang=detected;const sel=document.getElementById('lang');if(sel)sel.value=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';}const s=q.toLowerCase();if(/service|خدمت|خدمات|سرویس|خدمات ما/.test(s))return get().services;if(/price|cost|قیمت|بیه|مصرف|هزینه|نرخ/.test(s))return get().price;if(/start|project|پروژه|پیل|شروع|آغاز|کار را شروع/.test(s))return get().start;if(/contact|email|تماس|اړیک|ایمیل|ایمل|ارتباط/.test(s))return get().contact;return get().fallback}
+ function refresh(){const c=get();panel.dir=lang==='en'?'ltr':'rtl';document.getElementById('z-chat-title').textContent=c.title;document.getElementById('z-chat-status').textContent=c.status;input.placeholder=c.placeholder;document.getElementById('z-chat-send').textContent=c.send;quick.replaceChildren();c.choices.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{add(label,'user');add([c.services,c.price,c.start,c.contact][i]);};quick.appendChild(b)});if(!welcomed){add(c.welcome);welcomed=true}}
+ function refreshDirection(){panel.dir=lang==='en'?'ltr':'rtl';body.dir=panel.dir;input.dir=panel.dir}function open(){panel.classList.add('open');refresh();refreshDirection();input.focus()}
  launch.addEventListener('click',open);document.getElementById('z-chat-close').onclick=()=>panel.classList.remove('open');
- document.getElementById('z-chat-form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');add(answer(q));input.value='';input.focus()});
- document.getElementById('lang')?.addEventListener('change',e=>{lang=e.target.value;welcomed=false;body.replaceChildren();if(panel.classList.contains('open'))refresh()});
+ document.getElementById('z-chat-form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');add(answer(q));refreshDirection();input.value='';input.focus()});
+ document.getElementById('lang')?.addEventListener('change',e=>{lang=e.target.value;welcomed=false;body.replaceChildren();panel.dir=lang==='en'?'ltr':'rtl';body.dir=panel.dir;input.dir=panel.dir;if(panel.classList.contains('open'))refresh()});
 })();
 </script>
 </body></html>
