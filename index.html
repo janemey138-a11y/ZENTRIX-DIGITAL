@@ -56,8 +56,12 @@ if(canvas){
  // head and expressive face
  const headPivot=new THREE.Group();headPivot.position.set(0,2.0,0);root.add(headPivot);
  ball(headPivot,white,[0,.35,0],[.62,.48,.43]);ball(headPivot,black,[0,.36,.365],[.47,.29,.09]);
- const eyeL=ball(headPivot,cyan,[-.2,.37,.445],[.095,.105,.045]);const eyeR=ball(headPivot,cyan,[.2,.37,.445],[.095,.105,.045]);
- const mouth=ball(headPivot,orange,[0,.12,.444],[.13,.035,.025]);
+ const eyeL=ball(headPivot,cyan,[-.2,.37,.445],[.105,.12,.05]);const eyeR=ball(headPivot,cyan,[.2,.37,.445],[.105,.12,.05]);
+ const pupilL=ball(headPivot,black,[-.2,.37,.49],[.035,.05,.018]);const pupilR=ball(headPivot,black,[.2,.37,.49],[.035,.05,.018]);
+ ball(headPivot,white,[-.225,.415,.505],[.022,.022,.012]);ball(headPivot,white,[.175,.415,.505],[.022,.022,.012]);
+ const browL=cyl(headPivot,dark,[-.31,.56,.43],[-.12,.59,.44],.025,.02);const browR=cyl(headPivot,dark,[.12,.59,.44],[.31,.56,.43],.02,.025);
+ const smileCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.14,.13,.448),new THREE.Vector3(-.07,.075,.465),new THREE.Vector3(0,.06,.47),new THREE.Vector3(.07,.075,.465),new THREE.Vector3(.14,.13,.448)]);
+ const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,24,.018,8,false),orange);headPivot.add(smile);
  for(const x of [-.56,.56]){ball(headPivot,dark,[x,.36,0],[.13,.2,.15]);ball(headPivot,cyan,[x*1.08,.36,.04],[.055,.1,.07]);}
  for(const x of [-.35,.35]){cyl(headPivot,dark,[x,.77,0],[x*1.1,1.02,0],.025,.018);ball(headPivot,cyan,[x*1.1,1.03,0],[.055,.055,.055]);}
  // articulated arms with open palms and five fingers
@@ -77,15 +81,16 @@ if(canvas){
   headPivot.rotation.y=THREE.MathUtils.lerp(headPivot.rotation.y,lookX*.28,.06);headPivot.rotation.x=THREE.MathUtils.lerp(headPivot.rotation.x,-lookY*.16,.06);
   const wave=Math.sin(t*3.1);
   // Keep both arms forward and open; raise the right hand for a clear welcome wave.
-  right.shoulder.rotation.z=2.05+Math.sin(t*2.8)*.10;
-  right.shoulder.rotation.x=-.48;
-  right.elbow.rotation.z=-.18+Math.sin(t*3.8)*.28;
-  right.hand.rotation.z=Math.sin(t*5.2)*.48;
-  right.hand.rotation.x=-.22+Math.sin(t*4.5)*.12;
-  left.shoulder.rotation.z=-2.05+Math.sin(t*1.9)*.10;
-  left.shoulder.rotation.x=-.48;
-  left.elbow.rotation.z=.18+Math.sin(t*2.2)*.12;
-  left.hand.rotation.z=-.12+Math.sin(t*2.5)*.16;
+  // Friendly open pose: left arm reaches toward the visitor; right hand stays raised and waves.
+  right.shoulder.rotation.set(-1.0,0,2.42+Math.sin(t*2.4)*.07);
+  right.elbow.rotation.set(0,-.08,-.10+Math.sin(t*3.6)*.12);
+  right.hand.rotation.set(-.12,0,Math.sin(t*5.0)*.42);
+  left.shoulder.rotation.set(-1.05,0,-.48+Math.sin(t*1.8)*.06);
+  left.elbow.rotation.set(0,.04,.08+Math.sin(t*2.1)*.06);
+  left.hand.rotation.set(-.10,0,-.08+Math.sin(t*2.7)*.10);
+  browL.rotation.z=-.06+Math.sin(t*1.5)*.025;browR.rotation.z=.06-Math.sin(t*1.5)*.025;
+  pupilL.position.x=-.2+lookX*.045;pupilR.position.x=.2+lookX*.045;
+  pupilL.position.y=.37-lookY*.035;pupilR.position.y=.37-lookY*.035;
   blink+=dt;if(blink>3.1){eyeL.scale.y=eyeR.scale.y=.015;if(blink>3.27){eyeL.scale.y=eyeR.scale.y=.105;blink=0}}
   renderer.render(scene,camera);
  }animate();
