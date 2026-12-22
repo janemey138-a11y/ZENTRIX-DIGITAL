@@ -16,6 +16,26 @@
 #robot3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;cursor:pointer;touch-action:pan-y}
 .stage.robot-stage .orb{z-index:1;width:290px;height:290px}
 @media(max-width:720px){.stage.robot-stage{height:320px;min-height:320px}}
+
+/* Customer assistant chat */
+#z-chat-launch{position:fixed;right:20px;bottom:20px;z-index:30;width:64px;height:64px;border:2px solid #56e7ff;border-radius:50%;background:linear-gradient(145deg,#174b70,#081b31);color:#eaffff;box-shadow:0 8px 30px #00cfff55;cursor:pointer;font-size:29px}
+#z-chat-launch:after{content:"";position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:#55f0a5;border:2px solid #081b31}
+#z-chat{position:fixed;right:20px;bottom:96px;z-index:31;width:min(360px,calc(100vw - 28px));height:min(490px,calc(100dvh - 130px));display:none;flex-direction:column;overflow:hidden;border:1px solid #32d9f4;border-radius:20px;background:#081321;box-shadow:0 18px 55px #000b}
+#z-chat.open{display:flex}
+.z-chat-head{display:flex;align-items:center;gap:10px;padding:14px;background:linear-gradient(110deg,#123a59,#101d35);border-bottom:1px solid #24445e}
+.z-chat-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#dff8ff;color:#09233a;font-size:24px}
+.z-chat-head strong{display:block;color:#fff}.z-chat-head small{color:#8ff2c6}
+.z-chat-close{margin-left:auto;border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer}
+.z-chat-body{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.z-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;white-space:pre-wrap}
+.z-msg.bot{align-self:flex-start;background:#142b40;color:#f3f8ff;border:1px solid #25445d}
+.z-msg.user{align-self:flex-end;background:#145778;color:#fff}
+.z-chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.z-chat-quick button{border:1px solid #2a607b;background:#0e2437;color:#b9f5ff;border-radius:16px;padding:7px 10px;font-size:12px;cursor:pointer}
+.z-chat-form{display:flex;gap:7px;padding:11px;border-top:1px solid #24445e}
+.z-chat-form input{min-width:0;flex:1;border:1px solid #2b536d;border-radius:12px;background:#0c1b2b;color:#fff;padding:11px;font:inherit}
+.z-chat-form button{border:0;border-radius:12px;background:#167ba0;color:#fff;padding:0 14px;font-weight:800;cursor:pointer}
+@media(max-width:480px){#z-chat-launch{right:12px;bottom:12px;width:58px;height:58px}#z-chat{right:8px;bottom:82px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="ZENTRIX DIGITAL">ZENTRIX <b>DIGITAL</b></a><nav><a href="#services" data-k="services">Services</a><a href="#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option></select></nav></div></header>
 <main><div class="wrap hero"><div><div class="eyebrow">IDEAS INTO DIGITAL REALITY</div><h1 id="hero" class="hero-wordmark"><span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span></h1><p class="lead" id="lead">Modern websites, online stores and practical digital solutions — designed to help your business grow.</p><div class="actions"><a class="btn" href="#contact" id="start">Start a project</a><a class="btn secondary" href="#services" id="explore">Explore services</a></div></div><div class="stage robot-stage" aria-label="Interactive 3D welcoming robot"><div class="orb"></div><canvas id="robot3d" aria-label="Three dimensional animated robot"></canvas></div></div>
@@ -101,4 +121,31 @@ if(canvas){
   renderer.render(scene,camera);
  }animate();
 }
-</script></body></html>
+</script>
+<div id="z-chat" role="dialog" aria-label="ZENTRIX DIGITAL customer assistant" aria-modal="false">
+ <div class="z-chat-head"><div class="z-chat-avatar">🤖</div><div><strong id="z-chat-title">ZENTRIX Assistant</strong><small id="z-chat-status">Online · Ready to help</small></div><button class="z-chat-close" id="z-chat-close" aria-label="Close chat">×</button></div>
+ <div class="z-chat-body" id="z-chat-body" aria-live="polite"></div>
+ <div class="z-chat-quick" id="z-chat-quick"></div>
+ <form class="z-chat-form" id="z-chat-form"><input id="z-chat-input" autocomplete="off" placeholder="Type your question..." aria-label="Your question"><button id="z-chat-send" type="submit">Send</button></form>
+</div>
+<button id="z-chat-launch" aria-label="Open customer assistant" title="Chat with our assistant">🤖</button>
+<script>
+(()=>{
+ const panel=document.getElementById('z-chat'),launch=document.getElementById('z-chat-launch'),body=document.getElementById('z-chat-body'),input=document.getElementById('z-chat-input'),quick=document.getElementById('z-chat-quick');
+ const copy={
+ en:{title:'ZENTRIX Assistant',status:'Online · Ready to help',welcome:'Hello! 👋 I’m the ZENTRIX DIGITAL assistant. I can answer questions about our services, pricing, starting a project and contacting our team.',placeholder:'Type your question...',send:'Send',choices:['Our services','Website prices','Start a project','Contact details'],services:'We create business websites, online stores, restaurant websites and custom digital solutions. Tell me what kind of website you need and I’ll guide you.',price:'Website pricing depends on the design, pages and features you need. We prepare a quote after understanding your project. Use the project request form or email janemey138@gmail.com.',start:'Great! To start, tell us your name, the type of website you need and the features you want. You can also submit the project form on this page.',contact:'You can contact our team at janemey138@gmail.com. You may also use the project request form on this website.',fallback:'I’m not sure I understood that. Please ask about services, website prices, starting a project or contacting us. For a personal answer, email janemey138@gmail.com.'},
+ ps:{title:'د ZENTRIX مرستیال',status:'آنلاین · مرستې ته چمتو',welcome:'سلامونه! 👋 زه د ZENTRIX DIGITAL هوښیار مرستیال یم. د خدمتونو، بیو، پروژې پیل او اړیکې په اړه پوښتنې رانه کولی شئ.',placeholder:'خپله پوښتنه ولیکئ...',send:'ولېږئ',choices:['زموږ خدمتونه','د وېب‌سایټ بیه','پروژه پیلول','د اړیکې معلومات'],services:'موږ د شرکتونو وېب‌سایټونه، انلاین پلورنځي، د رستورانت وېب‌سایټونه او ځانګړې ډیجیټلي حللارې جوړوو. راته ووایاست کوم ډول وېب‌سایټ ته اړتیا لرئ.',price:'د وېب‌سایټ بیه د ډیزاین، پاڼو او ځانګړتیاوو له مخې ټاکل کېږي. ستاسو د اړتیاوو له معلومولو وروسته بیه درته وایو. د همدې پاڼې فورم وکاروئ یا janemey138@gmail.com ته ایمیل وکړئ.',start:'ډېر ښه! د پیل لپاره خپل نوم، د وېب‌سایټ ډول او اړینې ځانګړتیاوې ولیکئ. د همدې پاڼې د پروژې فورم هم ډکولی شئ.',contact:'له موږ سره د janemey138@gmail.com له لارې اړیکه ونیسئ، یا د همدې وېب‌سایټ د پروژې فورم وکاروئ.',fallback:'ستاسو پوښتنه مې ښه درک نه کړه. د خدمتونو، بیې، پروژې پیل یا اړیکې په اړه پوښتنه وکړئ. د ځانګړې مرستې لپاره janemey138@gmail.com ته ایمیل وکړئ.'},
+ fa:{title:'دستیار ZENTRIX',status:'آنلاین · آماده کمک',welcome:'سلام! 👋 من دستیار هوشمند ZENTRIX DIGITAL هستم. درباره خدمات، قیمت، آغاز پروژه و راه‌های تماس از من بپرسید.',placeholder:'پرسش خود را بنویسید...',send:'ارسال',choices:['خدمات ما','قیمت وب‌سایت','شروع پروژه','اطلاعات تماس'],services:'ما وب‌سایت‌های تجارتی، فروشگاه‌های آنلاین، وب‌سایت رستورانت و راه‌حل‌های دیجیتال سفارشی می‌سازیم. بگویید چه نوع وب‌سایتی نیاز دارید.',price:'قیمت وب‌سایت به طراحی، تعداد صفحه‌ها و امکانات مورد نیاز بستگی دارد. پس از بررسی پروژه، قیمت پیشنهادی می‌دهیم. از فورم همین صفحه استفاده کنید یا به janemey138@gmail.com ایمیل بفرستید.',start:'عالی! برای آغاز، نام خود، نوع وب‌سایت و امکانات مورد نیاز را بنویسید. همچنان می‌توانید فورم درخواست پروژه را در همین صفحه خانه‌پری کنید.',contact:'از طریق janemey138@gmail.com با ما تماس بگیرید یا فورم درخواست پروژه را در همین وب‌سایت استفاده کنید.',fallback:'متوجه پرسش شما نشدم. درباره خدمات، قیمت، آغاز پروژه یا تماس بپرسید. برای پاسخ شخصی ایمیل بفرستید: janemey138@gmail.com.'}
+ };
+ let lang=document.getElementById('lang')?.value||'en',welcomed=false;
+ const get=()=>copy[lang]||copy.en;
+ function add(text,who='bot'){const d=document.createElement('div');d.className='z-msg '+who;d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight}
+ function answer(q){const s=q.toLowerCase();if(/service|خدمت|خدمات|خدمات ما|سرویس/.test(s))return get().services;if(/price|cost|قیمت|بیه|مصرف|هزینه/.test(s))return get().price;if(/start|project|پروژه|پیل|شروع|آغاز/.test(s))return get().start;if(/contact|email|تماس|اړیک|ایمیل|ایمل/.test(s))return get().contact;return get().fallback}
+ function refresh(){const c=get();document.getElementById('z-chat-title').textContent=c.title;document.getElementById('z-chat-status').textContent=c.status;input.placeholder=c.placeholder;document.getElementById('z-chat-send').textContent=c.send;quick.replaceChildren();c.choices.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{add(label,'user');add([c.services,c.price,c.start,c.contact][i]);};quick.appendChild(b)});if(!welcomed){add(c.welcome);welcomed=true}}
+ function open(){panel.classList.add('open');refresh();input.focus()}
+ launch.addEventListener('click',open);document.getElementById('z-chat-close').onclick=()=>panel.classList.remove('open');
+ document.getElementById('z-chat-form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');add(answer(q));input.value='';input.focus()});
+ document.getElementById('lang')?.addEventListener('change',e=>{lang=e.target.value;welcomed=false;body.replaceChildren();if(panel.classList.contains('open'))refresh()});
+})();
+</script>
+</body></html>
