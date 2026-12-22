@@ -20,21 +20,24 @@
 /* Customer assistant chat */
 #z-chat-launch{position:fixed;right:20px;bottom:20px;z-index:30;width:64px;height:64px;border:2px solid #56e7ff;border-radius:50%;background:linear-gradient(145deg,#174b70,#081b31);color:#eaffff;box-shadow:0 8px 30px #00cfff55;cursor:pointer;font-size:29px}
 #z-chat-launch:after{content:"";position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:#55f0a5;border:2px solid #081b31}
-#z-chat{position:fixed;right:20px;bottom:96px;z-index:31;width:min(360px,calc(100vw - 28px));height:min(490px,calc(100dvh - 130px));display:none;flex-direction:column;overflow:hidden;border:1px solid #32d9f4;border-radius:20px;background:#081321;box-shadow:0 18px 55px #000b}
+#z-chat{position:fixed;right:20px;bottom:96px;z-index:31;width:min(390px,calc(100vw - 24px));height:min(570px,calc(100dvh - 115px));display:none;flex-direction:column;overflow:hidden;border:1px solid #254b42;border-radius:14px;background:#efeae2;box-shadow:0 18px 55px #0009}
 #z-chat.open{display:flex}
-.z-chat-head{display:flex;align-items:center;gap:10px;padding:14px;background:linear-gradient(110deg,#123a59,#101d35);border-bottom:1px solid #24445e}
-.z-chat-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#dff8ff;color:#09233a;font-size:24px}
-.z-chat-head strong{display:block;color:#fff}.z-chat-head small{color:#8ff2c6}
+.z-chat-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:#075e54;border-bottom:1px solid #064d45}
+.z-chat-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#d7f5ed;color:#075e54;font-size:24px}
+.z-chat-head strong{display:block;color:#fff}.z-chat-head small{color:#c7eee5}
 .z-chat-close{margin-left:auto;border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer}
-.z-chat-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px;display:flex;flex-direction:column;align-items:stretch;gap:10px;overscroll-behavior:contain}.z-msg{flex:0 0 auto;min-width:0;max-width:94%;width:fit-content;line-height:1.55;overflow-wrap:anywhere;word-break:normal}.z-msg.user{align-self:flex-end}.z-msg.bot{align-self:flex-start}#z-chat[dir=rtl] .z-chat-body{text-align:right}#z-chat[dir=rtl] .z-chat-form{direction:rtl}#z-chat[dir=rtl] .z-chat-quick{direction:rtl}
-.z-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;white-space:pre-wrap}
-.z-msg.bot{align-self:flex-start;background:#142b40;color:#f3f8ff;border:1px solid #25445d}
-.z-msg.user{align-self:flex-end;background:#145778;color:#fff}
-.z-chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-.z-chat-quick button{border:1px solid #2a607b;background:#0e2437;color:#b9f5ff;border-radius:16px;padding:7px 10px;font-size:12px;cursor:pointer}
-.z-chat-form{display:flex;gap:7px;padding:11px;border-top:1px solid #24445e}
-.z-chat-form input{min-width:0;flex:1;border:1px solid #2b536d;border-radius:12px;background:#0c1b2b;color:#fff;padding:11px;font:inherit}
-.z-chat-form button{border:0;border-radius:12px;background:#167ba0;color:#fff;padding:0 14px;font-weight:800;cursor:pointer}
+.z-chat-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px 12px;display:flex;flex-direction:column;align-items:stretch;gap:9px;overscroll-behavior:contain;background-color:#e9e3d9;background-image:radial-gradient(#cfc7ba 0.65px,transparent .65px);background-size:13px 13px}
+.z-msg{position:relative;flex:0 0 auto;min-width:0;max-width:86%;width:fit-content;padding:9px 11px 17px;border-radius:9px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;box-shadow:0 1px 1px #0002;color:#202c33}
+.z-msg.bot{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.z-msg.user{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.z-msg:after{content:attr(data-time);position:absolute;right:8px;bottom:2px;font-size:10px;color:#718078}
+#z-chat[dir=rtl] .z-chat-body{text-align:right}#z-chat[dir=rtl] .z-chat-form{direction:rtl}#z-chat[dir=rtl] .z-chat-quick{direction:rtl}
+.z-chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f5f1e9}
+.z-chat-quick button{border:1px solid #a9c9bd;background:#fff;color:#075e54;border-radius:18px;padding:7px 10px;font-size:12px;cursor:pointer}
+.z-chat-form{display:flex;gap:7px;padding:10px;background:#f5f1e9;border-top:1px solid #d8d2c8}
+.z-chat-form input{min-width:0;flex:1;border:1px solid #e1ddd5;border-radius:22px;background:#fff;color:#202c33;padding:12px 15px;font:inherit}
+.z-chat-form button{border:0;border-radius:50%;background:#075e54;color:#fff;padding:0 15px;font-weight:800;cursor:pointer;min-width:48px}
+@media(max-width:480px){#z-chat-launch{right:12px;bottom:12px;width:58px;height:58px}#z-chat{right:6px;bottom:78px;width:calc(100vw - 12px);height:calc(100dvh - 95px);max-height:620px}}
 @media(max-width:480px){#z-chat-launch{right:12px;bottom:12px;width:58px;height:58px}#z-chat{right:8px;bottom:82px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="ZENTRIX DIGITAL">ZENTRIX <b>DIGITAL</b></a><nav><a href="#services" data-k="services">Services</a><a href="#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option></select></nav></div></header>
@@ -139,9 +142,20 @@ if(canvas){
  };
  let lang=document.getElementById('lang')?.value||'en',welcomed=false;
  const get=()=>copy[lang]||copy.en;
- function add(text,who='bot'){const d=document.createElement('div');d.className='z-msg '+who;d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight}
- function detectLanguage(q){if(/[پټځڅښږډړڼګښ]/.test(q))return 'ps';if(/[\u0600-\u06FF]/.test(q))return lang==='ps'?'ps':'fa';return 'en'}
- function answer(q){const detected=detectLanguage(q);if(detected!==lang){lang=detected;const sel=document.getElementById('lang');if(sel)sel.value=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';}const s=q.toLowerCase();if(/service|خدمت|خدمات|سرویس|خدمات ما/.test(s))return get().services;if(/price|cost|قیمت|بیه|مصرف|هزینه|نرخ/.test(s))return get().price;if(/start|project|پروژه|پیل|شروع|آغاز|کار را شروع/.test(s))return get().start;if(/contact|email|تماس|اړیک|ایمیل|ایمل|ارتباط/.test(s))return get().contact;return get().fallback}
+ function add(text,who='bot'){const d=document.createElement('div');d.className='z-msg '+who;d.textContent=text;d.dataset.time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});body.appendChild(d);body.scrollTop=body.scrollHeight}
+ function detectLanguage(q){if(/[پټځڅښږډړڼګ]/.test(q))return 'ps';if(/[\u0600-\u06FF]/.test(q))return lang==='ps'?'ps':'fa';return 'en'}
+ function answer(q){const detected=detectLanguage(q);lang=detected;const sel=document.getElementById('lang');if(sel)sel.value=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';const s=q.toLowerCase();const has=(re)=>re.test(s);const c=get();
+ if(has(/^(hi|hello|hey|good morning|good evening)|سلام|ستړی مشې|وعلیکم/))return lang==='ps'?'وعلیکم سلام! ښه راغلاست 😊 څه ډول وېب‌سایټ ته اړتیا لرئ؟':lang==='fa'?'سلام! خوش آمدید 😊 چه نوع وب‌سایتی نیاز دارید؟':'Hello! Welcome 😊 What kind of website do you need?';
+ if(has(/service|خدمت|خدمات|سرویس/))return c.services;
+ if(has(/price|cost|قیمت|بیه|مصرف|هزینه|نرخ/))return c.price;
+ if(has(/start|project|پروژه|پیل|شروع|آغاز/))return c.start;
+ if(has(/contact|email|تماس|اړیک|ایمیل|ایمل|ارتباط|شماره/))return c.contact;
+ if(has(/language|زبان|ژبه|ژبې|لسان/))return lang==='ps'?'هو، موږ پښتو، دري او انګلیسي وېب‌سایټونه جوړوو.':lang==='fa'?'بلی، ما وب‌سایت‌های دری، پشتو و انگلیسی می‌سازیم.':'Yes, we can build websites in Pashto, Dari and English.';
+ if(has(/time|duration|how long|څومره وخت|وخت|مدت|چقدر زمان/))return lang==='ps'?'د جوړولو وخت د وېب‌سایټ په ډول او ځانګړتیاوو پورې اړه لري. د پروژې معلومات راولېږئ، دقیق مهال‌وېش به درکړو.':lang==='fa'?'مدت ساخت به نوع وب‌سایت و امکانات آن بستگی دارد. جزئیات پروژه را بفرستید تا زمان‌بندی دقیق بدهیم.':'Delivery time depends on the website type and features. Send your project details and we’ll provide a timeline.';
+ if(has(/payment|pay|پیسې|پیسو|تادیه|پرداخت/))return lang==='ps'?'د تادیې شرایط د پروژې له اندازې او هوکړې سره سم ټاکل کېږي. د نرخ غوښتنه وکړئ.':lang==='fa'?'شرایط پرداخت بر اساس اندازه پروژه و توافق تعیین می‌شود. برای قیمت با ما تماس بگیرید.':'Payment terms are agreed based on the project scope. Contact us for a quote.';
+ if(has(/thank|مننه|تشکر/))return lang==='ps'?'هر کله راشئ! 😊 بله پوښتنه هم لرئ؟':lang==='fa'?'خواهش می‌کنم! 😊 پرسش دیگری دارید؟':'You’re welcome! 😊 Do you have another question?';
+ return lang==='ps'?'مننه له پوښتنې! زه د ZENTRIX DIGITAL د وېب‌سایټ خدمتونو په اړه مرسته کولی شم. مهرباني وکړئ پوښتنه لږ روښانه کړئ، یا د پروژې لپاره خپل معلومات راولېږئ.':lang==='fa'?'تشکر از پرسش شما! من می‌توانم درباره خدمات وب‌سایت ZENTRIX DIGITAL کمک کنم. لطفاً پرسش را کمی واضح‌تر بنویسید یا جزئیات پروژه را بفرستید.':'Thanks for your question! I can help with ZENTRIX DIGITAL website services. Please add a little detail, or tell me about the website you need.';
+}
  function refresh(){const c=get();panel.dir=lang==='en'?'ltr':'rtl';document.getElementById('z-chat-title').textContent=c.title;document.getElementById('z-chat-status').textContent=c.status;input.placeholder=c.placeholder;document.getElementById('z-chat-send').textContent=c.send;quick.replaceChildren();c.choices.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{add(label,'user');add([c.services,c.price,c.start,c.contact][i]);};quick.appendChild(b)});if(!welcomed){add(c.welcome);welcomed=true}}
  function refreshDirection(){panel.dir=lang==='en'?'ltr':'rtl';body.dir=panel.dir;input.dir=panel.dir}function open(){panel.classList.add('open');refresh();refreshDirection();input.focus()}
  launch.addEventListener('click',open);document.getElementById('z-chat-close').onclick=()=>panel.classList.remove('open');
