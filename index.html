@@ -41,32 +41,47 @@ if(canvas){
  scene.add(new THREE.HemisphereLight(0xdff7ff,0x18304c,2.1));
  const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(3,5,5);scene.add(key);
  const rim=new THREE.PointLight(0x22d9ff,32,8);rim.position.set(-3,2,3);scene.add(rim);
- const white=new THREE.MeshStandardMaterial({color:0xeaf6ff,metalness:.48,roughness:.25});
- const dark=new THREE.MeshStandardMaterial({color:0x20384d,metalness:.7,roughness:.28});
- const cyan=new THREE.MeshStandardMaterial({color:0x29dcff,emissive:0x0799d1,emissiveIntensity:2.3,metalness:.2,roughness:.2});
- const orange=new THREE.MeshStandardMaterial({color:0x20b9dc,metalness:.5,roughness:.25});
- const black=new THREE.MeshStandardMaterial({color:0x071522,metalness:.25,roughness:.2});
- const root=new THREE.Group();scene.add(root);root.position.y=-.18;
- function ball(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
- function cyl(parent,mat,a,b,r1,r2){const d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),20),mat);m.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
- // legs, boots and torso
- for(const x of [-.34,.34]){cyl(root,dark,[x,-.05,0],[x,.58,0],.14,.16);ball(root,orange,[x,-.12,.13],[.22,.13,.34]);ball(root,white,[x,.52,0],[.19,.22,.19]);}
- ball(root,white,[0,1.15,0],[.57,.68,.34]);ball(root,dark,[0,.65,0],[.2,.16,.2]);ball(root,orange,[0,.98,.315],[.23,.18,.06]);
- const chest=ball(root,white,[0,1.25,.12],[.42,.45,.29]);ball(root,cyan,[0,1.3,.402],[.085,.085,.035]);
- // head and expressive face
- const headPivot=new THREE.Group();headPivot.position.set(0,2.0,0);root.add(headPivot);
- ball(headPivot,white,[0,.35,0],[.62,.48,.43]);ball(headPivot,black,[0,.36,.365],[.47,.29,.09]);
- const eyeL=ball(headPivot,cyan,[-.2,.37,.445],[.105,.12,.05]);const eyeR=ball(headPivot,cyan,[.2,.37,.445],[.105,.12,.05]);
- const pupilL=ball(headPivot,black,[-.2,.37,.49],[.035,.05,.018]);const pupilR=ball(headPivot,black,[.2,.37,.49],[.035,.05,.018]);
- ball(headPivot,white,[-.225,.415,.505],[.022,.022,.012]);ball(headPivot,white,[.175,.415,.505],[.022,.022,.012]);
- const browL=cyl(headPivot,dark,[-.31,.56,.43],[-.12,.59,.44],.025,.02);const browR=cyl(headPivot,dark,[.12,.59,.44],[.31,.56,.43],.02,.025);
- const smileCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.14,.13,.448),new THREE.Vector3(-.07,.075,.465),new THREE.Vector3(0,.06,.47),new THREE.Vector3(.07,.075,.465),new THREE.Vector3(.14,.13,.448)]);
- const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,24,.018,8,false),orange);headPivot.add(smile);
- for(const x of [-.56,.56]){ball(headPivot,dark,[x,.36,0],[.13,.2,.15]);ball(headPivot,cyan,[x*1.08,.36,.04],[.055,.1,.07]);}
- for(const x of [-.35,.35]){cyl(headPivot,dark,[x,.77,0],[x*1.1,1.02,0],.025,.018);ball(headPivot,cyan,[x*1.1,1.03,0],[.055,.055,.055]);}
- // articulated arms with open palms and five fingers
- function makeArm(x){const shoulder=new THREE.Group();shoulder.position.set(x*.52,1.58,0);root.add(shoulder);ball(shoulder,dark,[0,0,0],[.2,.2,.2]);cyl(shoulder,white,[0,0,0],[x*.12,-.52,0],.14,.12);ball(shoulder,orange,[x*.12,-.52,0],[.14,.14,.14]);const elbow=new THREE.Group();elbow.position.set(x*.12,-.52,0);shoulder.add(elbow);cyl(elbow,white,[0,0,0],[x*.06,-.43,.02],.12,.09);ball(elbow,white,[x*.06,-.43,.02],[.12,.12,.12]);const hand=new THREE.Group();hand.position.set(x*.06,-.46,.03);elbow.add(hand);ball(hand,white,[0,0,0],[.15,.16,.07]);for(let i=0;i<4;i++){const xx=(i-1.5)*.075;cyl(hand,white,[xx,.04,0],[xx*1.12,.22+(i===1||i===2?.05:0),0],.027,.021);ball(hand,white,[xx*1.12,.22+(i===1||i===2?.05:0),0],[.027,.03,.027]);}cyl(hand,white,[-.12,-.02,.01],[-.22,.1,.02],.035,.025);return {shoulder,elbow,hand}}
- const left=makeArm(-1),right=makeArm(1);
+ const white=new THREE.MeshStandardMaterial({color:0xeaf4ff,metalness:.22,roughness:.28});
+ const dark=new THREE.MeshStandardMaterial({color:0x142b48,metalness:.55,roughness:.22});
+ const cyan=new THREE.MeshStandardMaterial({color:0x39dcff,emissive:0x08aee8,emissiveIntensity:2.5,metalness:.15,roughness:.18});
+ const black=new THREE.MeshStandardMaterial({color:0x020b1b,metalness:.35,roughness:.18});
+ const root=new THREE.Group();scene.add(root);root.position.y=-.12;
+ function ball(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,32),mat);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
+ function cyl(parent,mat,a,b,r1,r2){const d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),24),mat);m.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
+ // Floating, rounded mascot body
+ const body=ball(root,white,[0,.62,0],[.48,.53,.34]);
+ ball(root,white,[0,.97,.03],[.42,.2,.32]);
+ ball(root,dark,[0,.22,0],[.13,.13,.14]);
+ // Oversized friendly head and glossy face screen
+ const headPivot=new THREE.Group();headPivot.position.set(0,1.42,0);root.add(headPivot);
+ ball(headPivot,white,[0,.43,0],[.91,.78,.58]);
+ ball(headPivot,dark,[-.86,.45,-.01],[.17,.29,.23]);ball(headPivot,dark,[.86,.45,-.01],[.17,.29,.23]);
+ ball(headPivot,black,[0,.43,.505],[.69,.49,.115]);
+ // vertical glowing eyes and curved smile
+ const eyeL=ball(headPivot,cyan,[-.25,.49,.62],[.055,.17,.035]);
+ const eyeR=ball(headPivot,cyan,[.25,.49,.62],[.055,.17,.035]);
+ const pupilL=ball(headPivot,black,[-.25,.49,.65],[.012,.025,.01]);
+ const pupilR=ball(headPivot,black,[.25,.49,.65],[.012,.025,.01]);
+ const smileCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.105,.22,.625),new THREE.Vector3(-.05,.16,.65),new THREE.Vector3(0,.15,.655),new THREE.Vector3(.05,.16,.65),new THREE.Vector3(.105,.22,.625)]);
+ headPivot.add(new THREE.Mesh(new THREE.TubeGeometry(smileCurve,24,.022,10,false),cyan));
+ // Single antenna and subtle blue tip
+ cyl(headPivot,dark,[0,1.16,0],[0,1.43,0],.035,.03);ball(headPivot,cyan,[0,1.48,0],[.09,.09,.09]);
+ // Shoulder and elbow joints; palms face outward toward visitors
+ function makeArm(side,raised){
+  const shoulder=new THREE.Group();shoulder.position.set(side*.73,.88,.04);root.add(shoulder);
+  ball(shoulder,dark,[0,0,0],[.13,.14,.13]);
+  const elbow=new THREE.Group();elbow.position.set(side*.19,raised?.39:-.34,.13);shoulder.add(elbow);
+  cyl(shoulder,white,[0,0,0],[side*.19,raised?.39:-.34,.13],.105,.09);
+  ball(elbow,dark,[0,0,0],[.095,.1,.1]);
+  const hand=new THREE.Group();hand.position.set(side*.12,raised?.34:-.34,.03);elbow.add(hand);
+  cyl(elbow,white,[0,0,0],[side*.12,raised?.34:-.34,.03],.085,.075);
+  ball(hand,white,[0,0,0],[.13,.15,.085]);
+  // four short fingers and thumb, spread in a clear hello gesture
+  for(let i=0;i<4;i++){const x=(i-1.5)*.065;const len=.17+(i===1||i===2?.045:0);cyl(hand,white,[x,.07,.01],[x*1.18,len,.025],.025,.02);ball(hand,white,[x*1.18,len,.025],[.025,.03,.025]);}
+  cyl(hand,white,[-.11,-.015,.015],[-.19,.09,.035],.03,.024);
+  return {shoulder,elbow,hand};
+ }
+ const left=makeArm(-1,false),right=makeArm(1,true);
  // welcoming platform shadow
  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshBasicMaterial({color:0x1bbce0,transparent:true,opacity:.09}));floor.rotation.x=-Math.PI/2;floor.position.y=-.01;root.add(floor);
  let t=0,blink=0,lookX=0,lookY=0;
@@ -82,15 +97,14 @@ if(canvas){
   const wave=Math.sin(t*3.1);
   // Keep both arms forward and open; raise the right hand for a clear welcome wave.
   // Friendly open pose: left arm reaches toward the visitor; right hand stays raised and waves.
-  right.shoulder.rotation.set(-1.0,0,2.42+Math.sin(t*2.4)*.07);
-  right.elbow.rotation.set(0,-.08,-.10+Math.sin(t*3.6)*.12);
-  right.hand.rotation.set(-.12,0,Math.sin(t*5.0)*.42);
-  left.shoulder.rotation.set(-1.05,0,-.48+Math.sin(t*1.8)*.06);
-  left.elbow.rotation.set(0,.04,.08+Math.sin(t*2.1)*.06);
-  left.hand.rotation.set(-.10,0,-.08+Math.sin(t*2.7)*.10);
-  browL.rotation.z=-.06+Math.sin(t*1.5)*.025;browR.rotation.z=.06-Math.sin(t*1.5)*.025;
-  pupilL.position.x=-.2+lookX*.045;pupilR.position.x=.2+lookX*.045;
-  pupilL.position.y=.37-lookY*.035;pupilR.position.y=.37-lookY*.035;
+  right.shoulder.rotation.set(-.08,0,-.10+Math.sin(t*2.2)*.04);
+  right.elbow.rotation.set(0,0,.12+Math.sin(t*3.8)*.10);
+  right.hand.rotation.set(-.08,0,Math.sin(t*5.5)*.38);
+  left.shoulder.rotation.set(.04,0,.08+Math.sin(t*1.6)*.035);
+  left.elbow.rotation.set(0,0,-.04+Math.sin(t*2.1)*.05);
+  left.hand.rotation.set(-.06,0,-.05+Math.sin(t*2.7)*.08);
+  pupilL.position.x=-.25+lookX*.045;pupilR.position.x=.25+lookX*.045;
+  pupilL.position.y=.49-lookY*.035;pupilR.position.y=.49-lookY*.035;
   blink+=dt;if(blink>3.1){eyeL.scale.y=eyeR.scale.y=.015;if(blink>3.27){eyeL.scale.y=eyeR.scale.y=.105;blink=0}}
   renderer.render(scene,camera);
  }animate();
