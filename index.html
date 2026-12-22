@@ -59,8 +59,8 @@ if(canvas){
  ell(head,white,[0,.46,0],[.94,.8,.59]);
  ell(head,navy,[-.91,.45,0],[.16,.28,.23]);ell(head,navy,[.91,.45,0],[.16,.28,.23]);
  const face=ell(head,screenMat,[0,.46,.515],[.72,.52,.115]);
- // slim glossy edge around the face
- const rim=new THREE.Mesh(new THREE.BoxGeometry(1.43,1.03,.07),new THREE.MeshPhysicalMaterial({color:0x6f8ba6,metalness:.6,roughness:.2}));rim.position.set(0,.46,.50);rim.scale.set(1,1,1);head.add(rim);face.position.z=.56;
+ // Remove the extra angular frame; keep only the smooth rounded glass face.
+ face.position.z=.56;
  const eyeL=ell(head,glow,[-.27,.52,.67],[.065,.18,.035]);
  const eyeR=ell(head,glow,[.27,.52,.67],[.065,.18,.035]);
  const smilePts=[[-.12,.23,.67],[-.07,.18,.69],[0,.16,.70],[.07,.18,.69],[.12,.23,.67]].map(p=>new THREE.Vector3(...p));
