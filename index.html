@@ -11,9 +11,14 @@
 @keyframes robot-glow{0%,100%{filter:drop-shadow(0 12px 18px #0008)}50%{filter:drop-shadow(0 0 22px #32d9f477)}}
 .stage.robot-stage:hover .welcome-robot{animation-duration:1.8s;transform:translateY(-8px) rotate(2deg) scale(1.04)}
 @media(max-width:720px){.stage.robot-stage{height:300px;min-height:300px}.welcome-robot{height:265px!important;width:min(88%,300px)!important}}
+
+.stage.robot-stage{height:390px;min-height:390px;overflow:hidden;position:relative;isolation:isolate}
+#robot3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;cursor:pointer;touch-action:pan-y}
+.stage.robot-stage .orb{z-index:1;width:290px;height:290px}
+@media(max-width:720px){.stage.robot-stage{height:320px;min-height:320px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="ZENTRIX DIGITAL">ZENTRIX <b>DIGITAL</b></a><nav><a href="#services" data-k="services">Services</a><a href="#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option></select></nav></div></header>
-<main><div class="wrap hero"><div><div class="eyebrow">IDEAS INTO DIGITAL REALITY</div><h1 id="hero" class="hero-wordmark"><span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span></h1><p class="lead" id="lead">Modern websites, online stores and practical digital solutions — designed to help your business grow.</p><div class="actions"><a class="btn" href="#contact" id="start">Start a project</a><a class="btn secondary" href="#services" id="explore">Explore services</a></div></div><div class="stage robot-stage" aria-label="Friendly waving robot"><div class="orb"></div><img class="welcome-robot" src="./a_clean_high_resolution_standalone_png_style_ill.png" alt="Friendly white robot waving hello"></div></div>
+<main><div class="wrap hero"><div><div class="eyebrow">IDEAS INTO DIGITAL REALITY</div><h1 id="hero" class="hero-wordmark"><span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span></h1><p class="lead" id="lead">Modern websites, online stores and practical digital solutions — designed to help your business grow.</p><div class="actions"><a class="btn" href="#contact" id="start">Start a project</a><a class="btn secondary" href="#services" id="explore">Explore services</a></div></div><div class="stage robot-stage" aria-label="Interactive 3D welcoming robot"><div class="orb"></div><canvas id="robot3d" aria-label="Three dimensional animated robot"></canvas></div></div>
 <section id="services"><div class="wrap"><h2 class="section-title" id="stitle">What we create</h2><p class="sub" id="ssub">Digital services built around your goals.</p><div class="grid"><article class="card"><div class="ico">◈</div><h3 id="business">Business websites</h3><p id="businessp">Professional websites that build trust and present your company clearly.</p></article><article class="card"><div class="ico">▣</div><h3 id="store">Online stores</h3><p id="storep">E-commerce experiences to showcase products and receive orders.</p></article><article class="card"><div class="ico">⌘</div><h3 id="custom">Custom digital solutions</h3><p id="customp">Personal, restaurant and tailored websites made for your needs.</p></article></div></div></section>
 <section id="about"><div class="wrap about"><div class="profile">✧</div><div><div class="eyebrow" id="founder">FOUNDER & DIRECTOR</div><h2 class="section-title">Faridullah Muhammadi</h2><p class="sub" id="bio">Computer Science graduate and technology specialist focused on software, technical problem-solving and practical digital services. I help turn client ideas into professional websites and useful digital solutions.</p><a class="btn secondary" href="mailto:janemey138@gmail.com">janemey138@gmail.com</a></div></div></section>
 <section id="reviews"><div class="wrap"><h2 class="section-title" id="rtitle">Customer reviews</h2><p class="sub" id="rsub">We value every client and every project.</p><div class="review-note"><strong id="rnoteTitle">Your feedback matters</strong><span id="rnote">Verified customer reviews will be published here as projects are completed. We do not display invented testimonials.</span></div></div></section>
@@ -25,4 +30,56 @@ const T={en:{hero:'<span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span>',le
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('lang').onchange=e=>{let l=e.target.value;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';Object.entries(T[l]).forEach(([k,v])=>document.getElementById(k).innerHTML=v)};
 document.getElementById('order').onsubmit=e=>{e.preventDefault();let m=['ZENTRIX DIGITAL project request','Name: '+document.getElementById('name').value,'Phone: '+document.getElementById('phone').value,'Email: '+document.getElementById('email').value,'Project: '+document.getElementById('type').value,'Details: '+document.getElementById('details').value].join('\n');location.href='https://wa.me/93789882567?text='+encodeURIComponent(m)};
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+const canvas=document.getElementById('robot3d');
+if(canvas){
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.15,7.8);camera.lookAt(0,1.25,0);
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0xdff7ff,0x18304c,2.1));
+ const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(3,5,5);scene.add(key);
+ const rim=new THREE.PointLight(0x22d9ff,32,8);rim.position.set(-3,2,3);scene.add(rim);
+ const white=new THREE.MeshStandardMaterial({color:0xeaf6ff,metalness:.48,roughness:.25});
+ const dark=new THREE.MeshStandardMaterial({color:0x20384d,metalness:.7,roughness:.28});
+ const cyan=new THREE.MeshStandardMaterial({color:0x29dcff,emissive:0x0799d1,emissiveIntensity:2.3,metalness:.2,roughness:.2});
+ const orange=new THREE.MeshStandardMaterial({color:0x20b9dc,metalness:.5,roughness:.25});
+ const black=new THREE.MeshStandardMaterial({color:0x071522,metalness:.25,roughness:.2});
+ const root=new THREE.Group();scene.add(root);root.position.y=-.18;
+ function ball(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
+ function cyl(parent,mat,a,b,r1,r2){const d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),20),mat);m.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
+ // legs, boots and torso
+ for(const x of [-.34,.34]){cyl(root,dark,[x,-.05,0],[x,.58,0],.14,.16);ball(root,orange,[x,-.12,.13],[.22,.13,.34]);ball(root,white,[x,.52,0],[.19,.22,.19]);}
+ ball(root,white,[0,1.15,0],[.57,.68,.34]);ball(root,dark,[0,.65,0],[.2,.16,.2]);ball(root,orange,[0,.98,.315],[.23,.18,.06]);
+ const chest=ball(root,white,[0,1.25,.12],[.42,.45,.29]);ball(root,cyan,[0,1.3,.402],[.085,.085,.035]);
+ // head and expressive face
+ const headPivot=new THREE.Group();headPivot.position.set(0,2.0,0);root.add(headPivot);
+ ball(headPivot,white,[0,.35,0],[.62,.48,.43]);ball(headPivot,black,[0,.36,.365],[.47,.29,.09]);
+ const eyeL=ball(headPivot,cyan,[-.2,.37,.445],[.095,.105,.045]);const eyeR=ball(headPivot,cyan,[.2,.37,.445],[.095,.105,.045]);
+ const mouth=ball(headPivot,orange,[0,.12,.444],[.13,.035,.025]);
+ for(const x of [-.56,.56]){ball(headPivot,dark,[x,.36,0],[.13,.2,.15]);ball(headPivot,cyan,[x*1.08,.36,.04],[.055,.1,.07]);}
+ for(const x of [-.35,.35]){cyl(headPivot,dark,[x,.77,0],[x*1.1,1.02,0],.025,.018);ball(headPivot,cyan,[x*1.1,1.03,0],[.055,.055,.055]);}
+ // articulated arms with open palms and five fingers
+ function makeArm(x){const shoulder=new THREE.Group();shoulder.position.set(x*.52,1.58,0);root.add(shoulder);ball(shoulder,dark,[0,0,0],[.2,.2,.2]);cyl(shoulder,white,[0,0,0],[x*.12,-.52,0],.14,.12);ball(shoulder,orange,[x*.12,-.52,0],[.14,.14,.14]);const elbow=new THREE.Group();elbow.position.set(x*.12,-.52,0);shoulder.add(elbow);cyl(elbow,white,[0,0,0],[x*.06,-.43,.02],.12,.09);ball(elbow,white,[x*.06,-.43,.02],[.12,.12,.12]);const hand=new THREE.Group();hand.position.set(x*.06,-.46,.03);elbow.add(hand);ball(hand,white,[0,0,0],[.15,.16,.07]);for(let i=0;i<4;i++){const xx=(i-1.5)*.075;cyl(hand,white,[xx,.04,0],[xx*1.12,.22+(i===1||i===2?.05:0),0],.027,.021);ball(hand,white,[xx*1.12,.22+(i===1||i===2?.05:0),0],[.027,.03,.027]);}cyl(hand,white,[-.12,-.02,.01],[-.22,.1,.02],.035,.025);return {shoulder,elbow,hand}}
+ const left=makeArm(-1),right=makeArm(1);
+ // welcoming platform shadow
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshBasicMaterial({color:0x1bbce0,transparent:true,opacity:.09}));floor.rotation.x=-Math.PI/2;floor.position.y=-.01;root.add(floor);
+ let t=0,blink=0,lookX=0,lookY=0;
+ function resize(){const r=canvas.getBoundingClientRect();const w=Math.max(1,r.width),hh=Math.max(1,r.height);renderer.setSize(w,hh,false);camera.aspect=w/hh;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+ function speak(){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const lang=document.getElementById('lang')?.value||'en';const words=lang==='ps'?'سلامونه! زموږ وېب‌سایټ ته ښه راغلاست. څنګه درسره مرسته وکړم؟':lang==='fa'?'سلام! به وب‌سایت ما خوش آمدید. چطور می‌توانم کمک کنم؟':'Hello! Welcome. How can I help you today?';const u=new SpeechSynthesisUtterance(words);u.lang=lang==='ps'?'ps-AF':lang==='fa'?'fa-IR':'en-US';u.rate=.92;u.pitch=1.12;window.speechSynthesis.speak(u)}
+ let hasGreeted=false;function greet(){if(!hasGreeted){hasGreeted=true;speak()}}
+ canvas.addEventListener('pointerdown',greet,{once:true});window.addEventListener('load',()=>setTimeout(greet,900),{once:true});
+ canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();lookX=(e.clientX-r.left)/r.width-.5;lookY=(e.clientY-r.top)/r.height-.5});
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);t+=dt;
+  root.position.y=-.18+Math.sin(t*2.1)*.045;root.rotation.y=Math.sin(t*.65)*.12;
+  headPivot.rotation.y=THREE.MathUtils.lerp(headPivot.rotation.y,lookX*.28,.06);headPivot.rotation.x=THREE.MathUtils.lerp(headPivot.rotation.x,-lookY*.16,.06);
+  const wave=Math.sin(t*3.1);
+  right.shoulder.rotation.z=-.55+Math.sin(t*2.4)*.28;right.elbow.rotation.z=-.35+Math.max(0,wave)*.9;right.hand.rotation.z=Math.sin(t*5)*.3;
+  left.shoulder.rotation.z=.55+Math.sin(t*1.7)*.16;left.elbow.rotation.z=.18+Math.sin(t*2)*.15;
+  blink+=dt;if(blink>3.1){eyeL.scale.y=eyeR.scale.y=.015;if(blink>3.27){eyeL.scale.y=eyeR.scale.y=.105;blink=0}}
+  renderer.render(scene,camera);
+ }animate();
+}
 </script></body></html>
