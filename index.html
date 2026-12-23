@@ -62,6 +62,7 @@
 /* Interactive service cards */
 .service-grid{align-items:stretch}.service-card{display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
 .service-card:hover,.service-card:focus-within{transform:translateY(-4px);border-color:#48c8f0;box-shadow:0 14px 34px #087ac52b}
+.service-card{cursor:pointer}.service-card.selected{border-color:#32d9f4;box-shadow:0 0 0 1px #32d9f466,0 14px 34px #087ac52b}
 .service-art{height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:8px;border:1px solid #ffffff18}
 .service-art span{font-size:66px;filter:drop-shadow(0 8px 12px #0008);z-index:1}
 .service-art i,.service-art b{position:absolute;font-style:normal;font-size:11px;letter-spacing:2px;border:1px solid #ffffff55;border-radius:8px;padding:5px 9px;background:#061326aa}
@@ -133,6 +134,7 @@ function showService(key){
  box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 document.querySelectorAll('[data-service]').forEach(btn=>btn.addEventListener('click',()=>showService(btn.dataset.service)));
+document.querySelectorAll('[data-service-card]').forEach(card=>card.addEventListener('click',e=>{if(!e.target.closest('button'))showService(card.dataset.serviceCard)}));
 document.getElementById('detailClose').addEventListener('click',()=>{document.getElementById('serviceDetail').hidden=true;document.querySelectorAll('.service-card').forEach(el=>el.classList.remove('selected'))});
 
 document.getElementById('year').textContent=new Date().getFullYear();
