@@ -20,13 +20,13 @@
 /* ZENTRIX glass customer assistant */
 #z-chat-launch{position:fixed;right:20px;bottom:20px;z-index:30;width:68px;height:68px;border:1px solid #79eaffaa;border-radius:23px;background:linear-gradient(145deg,#ffffff30,#32d9f41c 45%,#477cff35);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);color:#eafaff;box-shadow:0 12px 36px #0008,inset 0 1px 0 #ffffff70,0 0 22px #32d9f433;cursor:pointer;font-size:29px;transition:background .2s,border-color .2s}
 #z-chat-launch:after{content:"";position:absolute;right:7px;bottom:7px;width:10px;height:10px;border-radius:50%;background:#32d9f4;border:2px solid #0b1b2c;box-shadow:0 0 10px #32d9f4}
-#z-chat{position:fixed;right:20px;bottom:102px;z-index:31;width:min(370px,calc(100vw - 24px));height:min(500px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;border:1px solid #4a7897aa;border-radius:22px;background:linear-gradient(150deg,#101f32ed,#071321f2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 22px 65px #000a,inset 0 1px 0 #ffffff18}
+#z-chat{position:fixed;right:20px;bottom:102px;z-index:31;width:min(370px,calc(100vw - 24px));height:auto;display:none;flex-direction:column;overflow:hidden;border:1px solid #4a7897aa;border-radius:22px;background:linear-gradient(150deg,#101f32ed,#071321f2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 22px 65px #000a,inset 0 1px 0 #ffffff18}
 #z-chat.open{display:flex}
 .z-chat-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:linear-gradient(110deg,#142c45,#10213a);border-bottom:1px solid #31536d}
 .z-chat-avatar{width:42px;height:42px;flex:0 0 42px;overflow:hidden;border-radius:50%;background:#142c45;border:1px solid #69cce9;box-shadow:0 0 12px #32d9f433}.z-chat-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 27%}
 .z-chat-head strong{display:block;color:#f4f8ff}.z-chat-head small{color:#9bbbd0}
 .z-chat-close{margin-left:auto;border:0;background:transparent;color:#d8f5ff;font-size:25px;cursor:pointer}
-.z-chat-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:16px 12px;display:flex;flex-direction:column;align-items:stretch;gap:9px;overscroll-behavior:contain;background:linear-gradient(160deg,#0b1726,#0d1b2c)}
+.z-chat-body{flex:0 0 auto;min-height:auto;overflow:visible;padding:16px 12px;display:flex;flex-direction:column;align-items:stretch;gap:9px;background:linear-gradient(160deg,#0b1726,#0d1b2c)}
 .z-msg{position:relative;flex:0 0 auto;min-width:0;max-width:88%;width:fit-content;padding:9px 11px 16px;border:1px solid #294b67;border-radius:13px;font-size:13px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;box-shadow:0 4px 12px #0002;color:#eaf4ff}
 .z-msg.bot{align-self:flex-start;background:linear-gradient(145deg,#172c42,#122338);border-top-left-radius:4px}
 .z-msg.user{align-self:flex-end;background:linear-gradient(145deg,#17476a,#18365d);border-color:#3279a4;border-top-right-radius:4px}
@@ -39,7 +39,7 @@
 .z-chat-form input:focus{border-color:#32d9f4;box-shadow:0 0 0 2px #32d9f422}
 .z-chat-form input::placeholder{color:#8299ae}
 .z-chat-form button{border:1px solid #4e9bb8;border-radius:13px;background:linear-gradient(120deg,#176a91,#3159c9);color:#fff;padding:0 13px;font-weight:750;cursor:pointer;min-width:46px}
-@media(max-width:480px){#z-chat-launch{right:12px;bottom:12px;width:60px;height:60px;border-radius:20px}#z-chat{right:8px;bottom:84px;width:calc(100vw - 16px);height:calc(100dvh - 100px);max-height:540px}}
+@media(max-width:480px){#z-chat-launch{right:12px;bottom:12px;width:60px;height:60px;border-radius:20px}#z-chat{right:8px;bottom:84px;width:calc(100vw - 16px);height:auto;max-height:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="ZENTRIX DIGITAL">ZENTRIX <b>DIGITAL</b></a><nav><a href="#services" data-k="services">Services</a><a href="#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option></select></nav></div></header>
 <main><div class="wrap hero"><div><div class="eyebrow">IDEAS INTO DIGITAL REALITY</div><h1 id="hero" class="hero-wordmark"><span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span></h1><p class="lead" id="lead">Modern websites, online stores and practical digital solutions — designed to help your business grow.</p><div class="actions"><a class="btn" href="#contact" id="start">Start a project</a><a class="btn secondary" href="#services" id="explore">Explore services</a></div></div><div class="stage robot-stage" aria-label="Interactive 3D welcoming robot"><div class="orb"></div><canvas id="robot3d" aria-label="Three dimensional animated robot"></canvas></div></div>
@@ -143,7 +143,7 @@ if(canvas){
  };
  let lang=document.getElementById('lang')?.value||'en',welcomed=false;
  const get=()=>copy[lang]||copy.en;
- function add(text,who='bot'){const d=document.createElement('div');d.className='z-msg '+who;d.textContent=text;d.dataset.time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});body.appendChild(d);body.scrollTop=body.scrollHeight}
+ function add(text,who='bot'){const d=document.createElement('div');d.className='z-msg '+who;d.textContent=text;d.dataset.time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});body.appendChild(d)}
  function detectLanguage(q){if(/[پټځڅښږډړڼګ]/.test(q))return 'ps';if(/[\u0600-\u06FF]/.test(q))return lang==='ps'?'ps':'fa';return 'en'}
  function answer(q){const detected=detectLanguage(q);lang=detected;const sel=document.getElementById('lang');if(sel)sel.value=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';const s=q.toLowerCase();const has=(re)=>re.test(s);const c=get();
  if(has(/^(hi|hello|hey|good morning|good evening)|سلام|ستړی مشې|وعلیکم/))return lang==='ps'?'وعلیکم سلام! ښه راغلاست 😊 څه ډول وېب‌سایټ ته اړتیا لرئ؟':lang==='fa'?'سلام! خوش آمدید 😊 چه نوع وب‌سایتی نیاز دارید؟':'Hello! Welcome 😊 What kind of website do you need?';
