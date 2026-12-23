@@ -17,6 +17,13 @@
 .stage.robot-stage .orb{z-index:1;width:290px;height:290px}
 @media(max-width:720px){.stage.robot-stage{height:320px;min-height:320px}}
 
+/* Chat reply visibility fix: let each answer determine its full height. */
+#z-chat{height:auto!important;max-height:none!important;overflow:visible!important;align-items:stretch}
+#z-chat .z-chat-body{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;overflow:visible!important;overflow-y:visible!important;overflow-x:visible!important;scrollbar-width:none!important}
+#z-chat .z-chat-body::-webkit-scrollbar{display:none!important}
+#z-chat .z-msg{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;overflow:visible!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;line-height:1.55!important;padding-bottom:18px}
+#z-chat .z-chat-quick,#z-chat .z-chat-form{flex:0 0 auto!important}
+@media(max-width:480px){#z-chat{height:auto!important;max-height:none!important;bottom:84px!important}#z-chat .z-chat-body{max-height:none!important;overflow:visible!important}}
 /* ZENTRIX glass customer assistant */
 #z-chat-launch{position:fixed;right:20px;bottom:20px;z-index:30;width:68px;height:68px;border:1px solid #79eaffaa;border-radius:23px;background:linear-gradient(145deg,#ffffff30,#32d9f41c 45%,#477cff35);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);color:#eafaff;box-shadow:0 12px 36px #0008,inset 0 1px 0 #ffffff70,0 0 22px #32d9f433;cursor:pointer;font-size:29px;transition:background .2s,border-color .2s}
 #z-chat-launch:after{content:"";position:absolute;right:7px;bottom:7px;width:10px;height:10px;border-radius:50%;background:#32d9f4;border:2px solid #0b1b2c;box-shadow:0 0 10px #32d9f4}
@@ -160,7 +167,7 @@ if(canvas){
  function refresh(){const c=get();panel.dir=lang==='en'?'ltr':'rtl';document.getElementById('z-chat-title').textContent=c.title;document.getElementById('z-chat-status').textContent=c.status;input.placeholder=c.placeholder;document.getElementById('z-chat-send').textContent=c.send;quick.replaceChildren();c.choices.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{add(label,'user');add([c.services,c.price,c.start,c.contact][i]);};quick.appendChild(b)});if(!welcomed){add(c.welcome);welcomed=true}}
  function refreshDirection(){panel.dir=lang==='en'?'ltr':'rtl';body.dir=panel.dir;input.dir=panel.dir}function open(){panel.classList.add('open');refresh();refreshDirection();input.focus()}
  launch.addEventListener('click',open);document.getElementById('z-chat-close').onclick=()=>panel.classList.remove('open');
- document.getElementById('z-chat-form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');add(answer(q));refreshDirection();input.value='';input.focus()});
+ document.getElementById('z-chat-form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;body.replaceChildren();add(q,'user');add(answer(q));refreshDirection();input.value='';input.focus()});
  document.getElementById('lang')?.addEventListener('change',e=>{lang=e.target.value;welcomed=false;body.replaceChildren();panel.dir=lang==='en'?'ltr':'rtl';body.dir=panel.dir;input.dir=panel.dir;if(panel.classList.contains('open'))refresh()});
 })();
 </script>
