@@ -87,7 +87,7 @@
 @media(max-width:720px){.service-art{height:130px}.service-detail-columns{grid-template-columns:1fr}.service-open{width:100%;text-align:center}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="ZENTRIX DIGITAL">ZENTRIX <b>DIGITAL</b></a><nav><a href="#services" data-k="services">Services</a><a href="#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option></select></nav></div></header>
-<main><div class="wrap hero"><div><div class="eyebrow">IDEAS INTO DIGITAL REALITY</div><h1 id="hero" class="hero-wordmark"><span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span></h1><p class="lead" id="lead">Modern websites, online stores and practical digital solutions — designed to help your business grow.</p><div class="actions"><a class="btn" href="#contact" id="start">Start a project</a><a class="btn secondary" href="#services" id="explore">Explore services</a></div></div><div class="stage robot-stage" aria-label="Interactive 3D welcoming robot"><div class="orb"></div><canvas id="robot3d" aria-label="Three dimensional animated robot"></canvas></div></div>
+<main><div class="wrap hero"><div><div class="eyebrow">IDEAS INTO DIGITAL REALITY</div><h1 id="hero" class="hero-wordmark"><span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span></h1><p class="lead" id="lead">Modern websites, online stores and practical digital solutions — designed to help your business grow.</p><div class="actions"><a class="btn" href="#contact" id="start">Start a project</a><a class="btn secondary" href="#services" id="explore">Explore services</a></div></div></div>
 <section id="services"><div class="wrap"><h2 class="section-title" id="stitle">What we create</h2><p class="sub" id="ssub">Digital services built around your goals. Select a service to see what it includes.</p><div class="grid service-grid">
 <article class="card service-card" data-service-card="business"><div class="service-art business-art" aria-hidden="true"><span>▤</span><i>BRAND</i><b>WWW</b></div><div class="ico">◈</div><h3 id="business">Business websites</h3><p id="businessp">Professional websites that build trust and present your company clearly.</p><button class="service-open" type="button" data-service="business" id="businessMore">Explore business websites →</button></article>
 <article class="card service-card" data-service-card="store"><div class="service-art store-art" aria-hidden="true"><span>🛍</span><i>SHOP</i><b>SALE</b></div><div class="ico">▣</div><h3 id="store">Online stores</h3><p id="storep">E-commerce experiences to showcase products and receive orders.</p><button class="service-open" type="button" data-service="store" id="storeMore">Explore online stores →</button></article>
@@ -141,77 +141,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('lang').onchange=e=>{let l=e.target.value;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';Object.entries(T[l]).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.innerHTML=v});const active=document.querySelector('.service-card.selected');if(active)showService(active.dataset.serviceCard)};
 document.getElementById('order').onsubmit=e=>{e.preventDefault();let m=['ZENTRIX DIGITAL project request','Name: '+document.getElementById('name').value,'Phone: '+document.getElementById('phone').value,'Email: '+document.getElementById('email').value,'Project: '+document.getElementById('type').value,'Details: '+document.getElementById('details').value].join('\n');location.href='https://wa.me/93789882567?text='+encodeURIComponent(m)};
 </script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
-const canvas=document.getElementById('robot3d');
-if(canvas){
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,1.45,8.6);camera.lookAt(0,1.55,0);
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
- scene.add(new THREE.HemisphereLight(0xeaf8ff,0x24364d,2.2));
- const key=new THREE.DirectionalLight(0xffffff,3.4);key.position.set(3,6,6);scene.add(key);
- const fill=new THREE.DirectionalLight(0x8bdfff,1.8);fill.position.set(-4,2,4);scene.add(fill);
- const white=new THREE.MeshPhysicalMaterial({color:0xeaf4ff,metalness:.12,roughness:.24,clearcoat:.8});
- const navy=new THREE.MeshStandardMaterial({color:0x14263f,metalness:.48,roughness:.22});
- const screenMat=new THREE.MeshPhysicalMaterial({color:0x020a1b,metalness:.35,roughness:.13,clearcoat:1});
- const glow=new THREE.MeshStandardMaterial({color:0xe9ffff,emissive:0x55cfff,emissiveIntensity:2.1,roughness:.18});
- const root=new THREE.Group();scene.add(root);root.position.y=-.5;
- function ell(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,48,36),mat);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
- function link(parent,mat,a,b,r1,r2){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),d=vb.clone().sub(va);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),28),mat);m.position.copy(va.add(vb).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
- // Compact rounded torso and two short legs, matching the supplied mascot.
- ell(root,white,[0,.82,0],[.58,.62,.42]);
- ell(root,white,[0,.98,.015],[.54,.33,.4]);
- const legL=new THREE.Group();legL.position.set(-.27,.32,0);root.add(legL);
- const legR=new THREE.Group();legR.position.set(.27,.32,0);root.add(legR);
- for(const [g,x] of [[legL,-1],[legR,1]]){ell(g,navy,[0,0,0],[.17,.12,.18]);ell(g,white,[0,-.23,.02],[.19,.34,.22]);ell(g,white,[x*.015,-.54,.12],[.27,.16,.34]);}
- // Oversized rounded head with dark glass face, side pads and antenna.
- const head=new THREE.Group();head.position.set(0,1.58,0);root.add(head);
- ell(head,white,[0,.46,0],[.94,.8,.59]);
- ell(head,navy,[-.91,.45,0],[.16,.28,.23]);ell(head,navy,[.91,.45,0],[.16,.28,.23]);
- const face=ell(head,screenMat,[0,.46,.515],[.72,.52,.115]);
- // Remove the extra angular frame; keep only the smooth rounded glass face.
- face.position.z=.56;
- const eyeL=ell(head,glow,[-.27,.52,.67],[.065,.18,.035]);
- const eyeR=ell(head,glow,[.27,.52,.67],[.065,.18,.035]);
- const smilePts=[[-.12,.23,.67],[-.07,.18,.69],[0,.16,.70],[.07,.18,.69],[.12,.23,.67]].map(p=>new THREE.Vector3(...p));
- head.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePts),28,.022,10,false),glow));
- link(head,navy,[0,1.19,0],[0,1.48,0],.035,.035);ell(head,navy,[0,1.54,0],[.09,.09,.09]);
- // Arms use articulated shoulder, elbow, wrist and a forward-facing open palm.
- function arm(side,raised){
-  const shoulder=new THREE.Group();shoulder.position.set(side*.77,.96,.02);root.add(shoulder);
-  ell(shoulder,navy,[0,0,0],[.12,.13,.13]);
-  const upper=raised?[side*.23,.28,.10]:[side*.08,-.38,.10];
-  link(shoulder,white,[0,0,0],upper,.115,.105);
-  const elbow=new THREE.Group();elbow.position.set(...upper);shoulder.add(elbow);ell(elbow,white,[0,0,0],[.12,.13,.12]);
-  const fore=raised?[side*.16,.32,.12]:[side*.02,-.32,.08];
-  link(elbow,white,[0,0,0],fore,.105,.09);
-  const wrist=new THREE.Group();wrist.position.set(...fore);elbow.add(wrist);
-  ell(wrist,white,[0,0,0],[.12,.12,.1]);
-  const palm=new THREE.Group();palm.position.set(0,.11,.055);wrist.add(palm);
-  ell(palm,white,[0,.02,0],[.15,.18,.09]);
-  // Three clearly separated rounded fingers, with thumb angled outward like the reference.
-  for(let i=0;i<3;i++){const x=(i-1)*.095;link(palm,navy,[x,.13,.015],[x*1.08,.29+(i===1?.04:0),.025],.027,.024);ell(palm,navy,[x*1.08,.29+(i===1?.04:0),.025],[.027,.035,.027]);}
-  link(palm,navy,[.12,.015,.02],[.22,.13,.04],.03,.025);
-  return {shoulder,elbow,wrist,palm};
- }
- const left=arm(-1,false),right=arm(1,true);
- const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.25,56),new THREE.MeshBasicMaterial({color:0x27c9f2,transparent:true,opacity:.1}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.12;root.add(shadow);
- let t=0,blink=0,lookX=0,lookY=0;
- function resize(){const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
- let greeted=false;function greet(){if(greeted)return;greeted=true;if(!('speechSynthesis'in window))return;const l=document.getElementById('lang')?.value||'en';const msg=l==='ps'?'سلامونه! زموږ وېب‌سایټ ته ښه راغلاست.':l==='fa'?'سلام! به وب‌سایت ما خوش آمدید.':'Hello! Welcome to ZENTRIX DIGITAL.';const u=new SpeechSynthesisUtterance(msg);u.lang=l==='ps'?'ps-AF':l==='fa'?'fa-IR':'en-US';u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)}
- canvas.addEventListener('pointerdown',greet,{once:true});window.addEventListener('load',()=>setTimeout(greet,1000),{once:true});
- canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();lookX=(e.clientX-r.left)/r.width-.5;lookY=(e.clientY-r.top)/r.height-.5});
- const clock=new THREE.Clock();
- function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);t+=dt;
-  root.position.y=-.5+Math.sin(t*2)*.035;root.rotation.y=Math.sin(t*.55)*.08;
-  head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,lookX*.22,.05);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,-lookY*.12,.05);
-  right.shoulder.rotation.z=-.16+Math.sin(t*2.7)*.08;right.elbow.rotation.z=.12+Math.sin(t*4.2)*.09;right.wrist.rotation.z=Math.sin(t*5.2)*.25;
-  left.shoulder.rotation.z=.06+Math.sin(t*1.7)*.025;left.elbow.rotation.z=-.025+Math.sin(t*2)*.025;
-  blink+=dt;if(blink>3.4){eyeL.scale.y=eyeR.scale.y=.015;if(blink>3.56){eyeL.scale.y=eyeR.scale.y=.18;blink=0}}
-  renderer.render(scene,camera);
- }animate();
-}
-</script>
+
 <div id="z-chat" role="dialog" aria-label="ZENTRIX DIGITAL customer assistant" aria-modal="false">
  <div class="z-chat-head"><div class="z-chat-avatar"><img src="https://static.wixstatic.com/media/fbd421_0733f67810c1449dbcc7b5faf4c8d9b9~mv2.webp" alt="ZENTRIX DIGITAL profile"></div><div><strong id="z-chat-title">ZENTRIX Assistant</strong><small id="z-chat-status">Online · Ready to help</small></div><button class="z-chat-close" id="z-chat-close" aria-label="Close chat">×</button></div>
  <div class="z-chat-body" id="z-chat-body" aria-live="polite"></div>
