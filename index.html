@@ -69,6 +69,19 @@
 @keyframes gear-turn{to{transform:rotate(360deg)}}
 @media(max-width:720px){.mechanism-stage{height:320px;min-height:320px}.metal-machine{transform:scale(.88) rotateX(13deg) rotateZ(-9deg)}}
 @media(prefers-reduced-motion:reduce){.gear,.gear-small{animation-duration:90s}}
+
+/* Subtle premium glass finish and cyan motion accents */
+body{background:radial-gradient(ellipse at 78% 8%,#12385a88,transparent 34%),radial-gradient(ellipse at 8% 55%,#07345a55,transparent 30%),linear-gradient(135deg,#050a13,#071321 55%,#050a13)}
+.card,.review-note,.faq-list details{background:linear-gradient(145deg,#14283bc9,#091727d9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:#3a668455;box-shadow:inset 0 1px 0 #ffffff0b,0 12px 32px #0003}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:#32d9f4aa;box-shadow:0 16px 38px #087ac533,inset 0 1px 0 #ffffff12}
+.btn{box-shadow:0 6px 22px #147fd044;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 9px 28px #20bfff66}
+.secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+section{position:relative;scroll-margin-top:82px}
+section:not(:first-of-type)::before{content:"";display:block;width:min(100%,1100px);height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#32d9f455,transparent)}
+.section-title{text-shadow:0 0 22px #32d9f41c}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover,.btn:hover{transform:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="ZENTRIX DIGITAL">ZENTRIX <b>DIGITAL</b></a><nav><a href="#services" data-k="services">Services</a><a href="#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option></select></nav></div></header>
 <main><div class="wrap hero"><div><div class="eyebrow">IDEAS INTO DIGITAL REALITY</div><h1 id="hero" class="hero-wordmark"><span class="wordmark-main">ZENTRIX <b>DIGITAL</b></span></h1><p class="lead" id="lead">Websites & Digital Solutions That Grow Your Business.</p><div class="actions"><a class="btn" href="#contact" id="start">Start a project</a><a class="btn secondary" href="#services" id="explore">Explore services</a></div></div><div class="stage mechanism-stage" aria-label="Detailed three-dimensional rotating brass and steel mechanical gears, inspired by a precision watch movement"><div class="metal-machine" aria-hidden="true"><div class="gear gear-a"><i class="gear-face"></i></div><div class="gear gear-b"><i class="gear-face"></i></div><div class="gear gear-c"><i class="gear-face"></i></div><div class="gear gear-d"><i class="gear-face"></i></div><div class="gear gear-e"><i class="gear-face"></i></div><div class="gear gear-f"><i class="gear-face"></i></div><div class="gear gear-g"><i class="gear-face"></i></div><span class="gear-small" style="left:112px;top:52px"></span><span class="gear-small" style="left:250px;top:142px"></span><span class="gear-small" style="left:112px;top:260px"></span><span class="jewel j1"></span><span class="jewel j2"></span><span class="jewel j3"></span><span class="jewel j4"></span><span class="jewel j5"></span><span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span></div></div></div>
