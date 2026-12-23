@@ -86,15 +86,15 @@
 .service-example strong{color:#fff}.service-cta{display:inline-flex;margin-top:8px}
 @media(max-width:720px){.service-art{height:130px}.service-detail-columns{grid-template-columns:1fr}.service-open{width:100%;text-align:center}}
 
-/* 3D-inspired exposed brass and steel gear movement */
-.mechanism-stage{height:390px;min-height:390px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:radial-gradient(ellipse at 48% 45%,#5a4222 0%,#1b2026 48%,#070b12 82%);box-shadow:0 25px 80px #0009;perspective:1000px}
+/* Metallic cyan-blue 3D gear mechanism matching the site palette */
+.mechanism-stage{height:390px;min-height:390px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #24445e;border-radius:30px;background:radial-gradient(ellipse at 50% 46%,#123c63 0%,#0b2038 42%,#060b14 82%);box-shadow:0 25px 80px #0009,inset 0 0 55px #0877bd22;perspective:1100px}
 .metal-machine{position:relative;width:340px;height:340px;transform:rotateX(13deg) rotateZ(-9deg);transform-style:preserve-3d;filter:drop-shadow(0 18px 18px #000b)}
 .gear{position:absolute;border-radius:50%;display:grid;place-items:center;transform-style:preserve-3d;animation:gear-turn var(--speed,16s) linear infinite}
-.gear:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#f7d68a 0deg 5deg,#956326 5deg 8deg,#3d2813 8deg 10deg);mask:radial-gradient(circle,transparent 0 65%,#000 66% 100%);-webkit-mask:radial-gradient(circle,transparent 0 65%,#000 66% 100%);filter:drop-shadow(0 3px 2px #000)}
-.gear:after{content:"";position:absolute;inset:12%;border-radius:50%;border:5px solid #a87936;box-shadow:inset 0 0 9px #1b1007,0 0 0 3px #3c2b18;background:repeating-conic-gradient(#d9ae62 0deg 2deg,#70502b 2deg 5deg,#b88642 5deg 8deg);mask:radial-gradient(circle,transparent 0 57%,#000 58%);-webkit-mask:radial-gradient(circle,transparent 0 57%,#000 58%)}
-.gear-face{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff0bd,#c18a3c 28%,#60401d 62%,#d5a85e 74%,#39230f 80%);border:4px ridge #d8b36d;box-shadow:inset 0 0 12px #251506,0 2px 8px #0009}
-.gear-face:before{content:"";position:absolute;inset:18%;border-radius:50%;border:3px solid #6f4b20;background:radial-gradient(circle,#19232a 0 20%,#b4c0c2 22% 29%,#38454a 32% 48%,#c5a15e 50% 56%,#1c252a 58%);box-shadow:inset 0 0 8px #000}
-.gear-face:after{content:"";position:absolute;left:44%;top:5%;width:12%;height:90%;background:linear-gradient(90deg,#6a4a22,#f1d18c,#805725);border-radius:6px;transform:rotate(42deg);box-shadow:0 0 4px #000}
+.gear:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#e9f4ff 0deg 5deg,#657f9c 5deg 8deg,#263d58 8deg 10deg);mask:radial-gradient(circle,transparent 0 65%,#000 66% 100%);-webkit-mask:radial-gradient(circle,transparent 0 65%,#000 66% 100%);filter:drop-shadow(0 3px 2px #000)}
+.gear:after{content:"";position:absolute;inset:12%;border-radius:50%;border:5px solid #6d9bc2;box-shadow:inset 0 0 10px #020914,0 0 0 3px #1b3855;background:repeating-conic-gradient(#b9d6ed 0deg 2deg,#3e668c 2deg 5deg,#dceeff 5deg 8deg);mask:radial-gradient(circle,transparent 0 57%,#000 58%);-webkit-mask:radial-gradient(circle,transparent 0 57%,#000 58%)}
+.gear-face{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f5fbff,#8daec8 28%,#304d68 62%,#b7d4e9 74%,#172c42 80%);border:4px ridge #a9c8df;box-shadow:inset 0 0 12px #07111e,0 2px 8px #0009}
+.gear-face:before{content:"";position:absolute;inset:18%;border-radius:50%;border:3px solid #4e769a;background:radial-gradient(circle,#071421 0 20%,#c4d9e9 22% 29%,#334b60 32% 48%,#25b9f2 50% 56%,#101f30 58%);box-shadow:inset 0 0 8px #000,0 0 10px #20bafa55}
+.gear-face:after{content:"";position:absolute;left:44%;top:5%;width:12%;height:90%;background:linear-gradient(90deg,#405a70,#e9f5ff,#6c8ba5);border-radius:6px;transform:rotate(42deg);box-shadow:0 0 4px #000}
 .gear-a{width:166px;height:166px;left:10px;top:8px;--speed:24s}
 .gear-b{width:126px;height:126px;right:10px;top:28px;--speed:-18s}
 .gear-c{width:144px;height:144px;left:100px;top:100px;--speed:29s}
@@ -102,11 +102,11 @@
 .gear-e{width:94px;height:94px;right:16px;bottom:10px;--speed:14s}
 .gear-f{width:70px;height:70px;left:140px;top:8px;--speed:-11s}
 .gear-g{width:64px;height:64px;left:142px;bottom:7px;--speed:12s}
-.gear-small{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0c5,#c08a42 30%,#503318 70%,#e3bd76 75%,#34200f);border:4px ridge #c49a56;box-shadow:0 2px 7px #000;animation:gear-turn 8s linear infinite}
-.gear-small:after{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle,#19252a 0 25%,#d9c18b 28% 40%,#6c4b20 45%)}
-.jewel{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#db6b65 24%,#701c25 62%,#160d12 80%);border:2px solid #c9a56a;box-shadow:0 0 8px #ef756755}
+.gear-small{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f5fbff,#91b8d4 30%,#294966 70%,#d8ebfa 75%,#172b40);border:4px ridge #9dbbd3;box-shadow:0 2px 7px #000;animation:gear-turn 8s linear infinite}
+.gear-small:after{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle,#071421 0 25%,#9edfff 28% 40%,#315879 45%)}
+.jewel{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#47d8ff 24%,#075b9c 62%,#071421 80%);border:2px solid #a7c9e2;box-shadow:0 0 9px #22bfff88}
 .j1{left:83px;top:75px}.j2{right:64px;top:88px}.j3{left:165px;top:164px}.j4{left:67px;bottom:65px}.j5{right:66px;bottom:60px}
-.screw{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#b7c4c5 35%,#34434a 70%);border:1px solid #d8c18d;box-shadow:0 1px 4px #000}
+.screw{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#b7d4e7 35%,#344c62 70%);border:1px solid #7ab8df;box-shadow:0 1px 4px #000}
 .s1{left:25px;top:158px}.s2{right:26px;top:166px}.s3{left:164px;top:42px}.s4{left:165px;bottom:37px}
 @keyframes gear-turn{to{transform:rotate(360deg)}}
 @media(max-width:720px){.mechanism-stage{height:320px;min-height:320px}.metal-machine{transform:scale(.88) rotateX(13deg) rotateZ(-9deg)}}
