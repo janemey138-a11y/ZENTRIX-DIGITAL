@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://janemey138-a11y.github.io/ZENTRIX-DIGITAL/sitemap.xml
